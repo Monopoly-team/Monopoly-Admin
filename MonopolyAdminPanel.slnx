@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Monopoly.AdminJournal.Web/Monopoly.AdminJournal.Web.csproj" />
+  <Project Path="Monopoly.Lobby.Web/Monopoly.Lobby.Web.csproj" />
   <Project Path="MonopolyAdminPanel/MonopolyAdminPanel.csproj" />
 </Solution>

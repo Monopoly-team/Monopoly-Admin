@@ -1,0 +1,12 @@
+@page
+@model Monopoly.Lobby.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Открытые лобби";
+}
+<h1>Открытые лобби</h1>
+<div id="lobbies" data-refresh="@Url.Page("/Index", "Rows")">
+    <partial name="_LobbyRows" model="Model.Lobbies" />
+</div>
+@section Scripts {
+    <script src="~/lobbies.js" asp-append-version="true"></script>
+}

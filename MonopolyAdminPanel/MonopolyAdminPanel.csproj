@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
+    <ProjectReference Include="..\Monopoly.AdminJournal.Web\Monopoly.AdminJournal.Web.csproj"
+                      ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -23,4 +25,12 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.1" />
     <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.0.0.11" />
   </ItemGroup>
+
+  <Target Name="StageJournalWebsite" AfterTargets="Build"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(StageLocalJournal)' != 'false'">
+    <MSBuild Projects="..\Monopoly.AdminJournal.Web\Monopoly.AdminJournal.Web.csproj"
+             Targets="Publish"
+             RemoveProperties="OutputPath;OutDir;RuntimeIdentifier;SelfContained"
+             Properties="Configuration=$(Configuration);PublishDir=$(TargetDir)JournalWeb/" />
+  </Target>
 </Project>

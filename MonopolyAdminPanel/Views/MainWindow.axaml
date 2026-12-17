@@ -43,6 +43,16 @@
 		</Style>
 	</Window.Styles>
 
+	<DockPanel Background="#151515">
+		<Border DockPanel.Dock="Top" Background="#202020" Padding="14,8">
+			<StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+				<TextBlock x:Name="JournalStatus" Foreground="#FFB4AB" VerticalAlignment="Center"/>
+				<Button Content="Открыть журнал админских действий"
+				        Click="OpenJournal_Click"/>
+			</StackPanel>
+		</Border>
+
+		<ContentControl x:Name="ViewHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
 	<Grid Background="#151515">
 		<Border Width="600"
                 Padding="46"
@@ -99,4 +109,6 @@
 			</StackPanel>
 		</Border>
 	</Grid>
+		</ContentControl>
+	</DockPanel>
 </Window>
