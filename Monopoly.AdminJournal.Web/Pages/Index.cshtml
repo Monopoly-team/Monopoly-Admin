@@ -1,0 +1,23 @@
+@page
+@model Monopoly.AdminJournal.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Журнал партий";
+}
+<h1>Журнал партий</h1>
+@if (Model.Matches.Count == 0)
+{
+    <p class="surface muted">Пока нет начатых партий.</p>
+}
+else
+{
+    <ul class="list-unstyled d-grid gap-3">
+        @foreach (var match in Model.Matches)
+        {
+            <li class="surface">
+                <a asp-page="/MatchDetails" asp-route-id="@match.Id">
+                    @string.Join(", ", match.Players) — @match.StartedAt.ToString("dd.MM.yyyy HH:mm")
+                </a>
+            </li>
+        }
+    </ul>
+}

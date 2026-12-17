@@ -1,0 +1,33 @@
+@page "/matches/{id:guid}"
+@model Monopoly.AdminJournal.Web.Pages.MatchDetailsModel
+@{
+    ViewData["Title"] = "Действия администратора";
+}
+<p><a asp-page="/Index">← Все партии</a></p>
+<h1>Действия администратора</h1>
+<p class="muted">@string.Join(", ", Model.Game.Players) — @Model.Game.StartedAt.ToString("dd.MM.yyyy HH:mm")</p>
+@if (Model.Actions.Count == 0)
+{
+    <p class="surface muted">В этой партии пока нет действий администратора.</p>
+}
+else
+{
+    <div class="surface table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Время</th><th>Игрок</th><th>Действие</th><th>Сумма</th><th>Причина</th><th>Результат</th></tr></thead>
+            <tbody>
+                @foreach (var action in Model.Actions)
+                {
+                    <tr>
+                        <td><time datetime="@action.ExecutedAt.ToString("O")">@action.ExecutedAt.ToString("dd.MM.yyyy HH:mm:ss")</time></td>
+                        <td>@action.PlayerName</td>
+                        <td>@action.DisplayAction</td>
+                        <td>@(action.Amount?.ToString() ?? "—")</td>
+                        <td>@(string.IsNullOrWhiteSpace(action.Reason) ? "—" : action.Reason)</td>
+                        <td>@(action.Applied ? "Применено" : "Отклонено")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

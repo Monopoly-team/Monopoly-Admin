@@ -242,27 +242,25 @@ game_resumed
 
 ### Требования
 
-- Установленный .NET SDK.
-- Запущенный сервер TCP Monopoly.
-- Доступ к серверу по локальной сети или IP-адресу.
+- .NET SDK 10 для сборки. Avalonia и EF Core восстанавливаются через NuGet.
+- SQL Server Express LocalDB для журнала. По умолчанию используется экземпляр `MSSQLLocalDB`. Для другого SQL Server измените `ConnectionStrings:Journal` в `Monopoly.AdminJournal.Web/appsettings.json`.
+- Запущенный TCP-сервер Monopoly и его IP для управления партией.
 
 ## Сборка
 
-Для сборки проекта:
+Из корня репозитория:
 
 ```bash
-dotnet build
+dotnet build MonopolyAdminPanel.slnx
 ```
 
 ### Запуск из терминала
 
 ```bash
-dotnet restore
-dotnet build
-dotnet run
+dotnet run --project MonopolyAdminPanel
 ```
 
-После запуска нужно ввести IP-адрес сервера и подключиться.
+При запуске Avalonia поднимает журнал на `http://127.0.0.1:5172` и применяет миграции к базе. Журнал открывается кнопкой «Открыть журнал админских действий». Для управления партией введите IP игрового сервера и подключитесь.
 
 ## Особенности проекта
 
